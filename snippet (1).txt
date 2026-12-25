@@ -1,0 +1,8 @@
+Package: com.yourname.brawlbot
+Name: BrawlBot
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: Brawl Stars auto-aim and bullet-dodge tweak
+Maintainer: you
+Author: you
+Section: Tweaks

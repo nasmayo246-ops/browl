@@ -1,0 +1,32 @@
+name: build-tweak
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: |
+          brew install ldid xz
+          export THEOS=$HOME/theos
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
+          curl -fsSL https://github.com/theos/sdks/archive/refs/heads/master.tar.gz | tar xz -C /tmp
+          mkdir -p "$THEOS/sdks"
+          mv /tmp/sdks-master/iPhoneOS*.sdk "$THEOS/sdks/"
+          echo "THEOS=$THEOS" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: make package
+
+      - name: Upload dylib and deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: BrawlBot
+          path: |
+            packages/*.deb
+            .theos/_/Library/MobileSubstrate/DynamicLibraries/*.dylib
